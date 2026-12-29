@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from database import SessionLocal, get_db
+from database import get_db
 from schema import ProductResponse, ProductUpdate, ProductCreate
 from typing import List
 from crud import (
@@ -16,7 +16,7 @@ router = APIRouter()
 @router.get("/products", response_model=List[ProductResponse])
 def read_all_products(db: Session = Depends(get_db)):
     """
-    Essa e minha rota de ler todos os produtos do banco de dados
+    Lista todos os produtos cadastrados.
     """
     products = get_products(db=db)
     return products
@@ -26,7 +26,7 @@ def read_all_products(db: Session = Depends(get_db)):
 def read_one_product_route(product_id:int, db: Session = Depends(get_db)):
     db_product = get_product(db=db,product_id = product_id)
     if db_product is None:
-        raise HTTPException(status_code=404, detail="você está querendo busca um produto inexistente.")
+        raise HTTPException(status_code=404, detail="Produto não encontrado.")
     return db_product
 
 @router.post("/products", response_model=ProductResponse)
@@ -38,7 +38,7 @@ def create_product_route(product: ProductCreate, db: Session = Depends(get_db)):
 def delete_product_route(product_id: int, db: Session = Depends(get_db)):
     product_db = delete_product(product_id=product_id, db=db)
     if product_db is None:
-        raise HTTPException(status_code=404, detail="você está querendo busca um produto inexistente.")
+        raise HTTPException(status_code=404, detail="Produto não encontrado.")
     return product_db
 
 
@@ -48,5 +48,5 @@ def update_product_route(
 ):
     db_product = update_product(db, product_id=product_id, product=product)
     if db_product is None:
-        raise HTTPException(status_code=404, detail="você está querendo busca um produto inexistente.")
+        raise HTTPException(status_code=404, detail="Produto não encontrado.")
     return db_product

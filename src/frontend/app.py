@@ -4,8 +4,6 @@ import pandas as pd
 
 st.set_page_config(layout="wide")
 
-st.image("logo.png", width=200)
-
 st.title("Gerenciamento de Produtos")
 
 
@@ -35,7 +33,7 @@ with st.expander("Adicionar um Novo Produto"):
         description = st.text_area("Descrição do Produto")
         price = st.number_input("Preço", min_value=0.01, format="%f")
         category = st.selectbox(
-            "category",
+            "Categoria",
             ["Eletrônico", "Eletrodoméstico", "Móveis", "Roupas", "Calçados"],
         )
         email_supplier = st.text_input("Email do Fornecedor")
@@ -74,7 +72,7 @@ with st.expander("Visualizar Produtos"):
             ]
 
             # Exibe o DataFrame sem o índice
-            st.write(df.to_html(index=False), unsafe_allow_html=True)
+            st.dataframe(df, hide_index=True)
         else:
             show_response_message(response)
 
@@ -100,7 +98,7 @@ with st.expander("Obter Detalhes de um Produto"):
             ]
 
             # Exibe o DataFrame sem o índice
-            st.write(df.to_html(index=False), unsafe_allow_html=True)
+            st.dataframe(df, hide_index=True)
         else:
             show_response_message(response)
 
@@ -123,7 +121,7 @@ with st.expander("Atualizar Produto"):
             format="%f",
         )
         new_category = st.selectbox(
-            "Nova category",
+            "Nova Categoria",
             ["Eletrônico", "Eletrodoméstico", "Móveis", "Roupas", "Calçados"],
         )
         new_email = st.text_input("Novo Email do Fornecedor")

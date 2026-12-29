@@ -1,5 +1,4 @@
-from pydantic import BaseModel, PositiveFloat, EmailStr, validator
-from enum import Enum
+from pydantic import BaseModel, PositiveFloat, EmailStr
 from datetime import datetime
 from typing import Optional
 
@@ -18,7 +17,7 @@ class ProductResponse(ProductBase):
     created_at: datetime
 
     class Config:
-        from_attribute = True
+        from_attributes = True
 
 class ProductUpdate(BaseModel):
     name: Optional[str] = None
